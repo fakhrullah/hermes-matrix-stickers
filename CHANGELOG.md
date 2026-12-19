@@ -6,6 +6,10 @@ All notable changes to this project are written down here. The format is based o
 
 ## [Unreleased]
 
+### Changed
+- Establish the independent Matrix-focused fork and update project branding and documentation.
+- Remove inherited Telegram promotional media while preserving upstream history, attribution, and the MIT license.
+
 ## [1.2.0] (2026-10-12)
 
 ### Removed
@@ -166,7 +170,7 @@ First public release.
 - Pacing: about one sticker per 8 messages and a 20 second cooldown per chat, kept across restarts; the last five stickers sent in a chat are not repeated.
 - Bundled `sticker-etiquette` skill.
 
-[Unreleased]: https://github.com/churnast/hermes-telegram-stickers/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/fakhrullah/hermes-matrix-stickers/compare/210ce860a06ed24b87f34d9c418f544d2afde4f0...HEAD
 [1.2.0]: https://github.com/churnast/hermes-telegram-stickers/compare/v1.1.2...v1.2.0
 [1.1.2]: https://github.com/churnast/hermes-telegram-stickers/compare/v1.1.1...v1.1.2
 [1.1.1]: https://github.com/churnast/hermes-telegram-stickers/compare/v1.1.0...v1.1.1

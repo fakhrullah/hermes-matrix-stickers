@@ -1,7 +1,6 @@
 # Contributing
 
-Thanks for taking the time to help. Issues and pull requests are welcome; for questions and ideas, use
-[Discussions](https://github.com/churnast/hermes-telegram-stickers/discussions).
+Thanks for taking the time to help. This independent fork is Matrix-focused and Matrix support is under development. Issues and pull requests are welcome through the [fork issue tracker](https://github.com/fakhrullah/hermes-matrix-stickers/issues). For focused fixes to the inherited Telegram plugin, consider contributing them upstream too.
 
 ## Before you start
 
@@ -12,8 +11,8 @@ Thanks for taking the time to help. Issues and pull requests are welcome; for qu
 ## Development setup
 
 ```bash
-git clone https://github.com/churnast/hermes-telegram-stickers.git
-cd hermes-telegram-stickers
+git clone https://github.com/fakhrullah/hermes-matrix-stickers.git
+cd hermes-matrix-stickers
 python -m pip install pytest ruff
 python -m pytest -c tests/pytest.ini --rootdir tests tests
 ruff check .
@@ -35,7 +34,7 @@ from: `/stickers` then refuses the owner's commands in chats and points to the H
 ## Pull requests
 
 - Keep each pull request to one change, with tests for it.
-- Tests stay offline: no real Telegram calls and no real model calls (see the fake Bot API in `tests/`).
+- Existing tests cover the inherited Telegram implementation and stay offline: no real Telegram calls and no real model calls (see the fake Bot API in `tests/`). Add Matrix-focused tests with the Matrix integration work.
 - Add a line to `CHANGELOG.md` under "Unreleased".
 - Any new network call, file, hook or credential goes into the README section "Privacy and safety".
   The Hermes plugin catalog requires that disclosure.

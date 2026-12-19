@@ -1,4 +1,5 @@
-# Example settings for telegram-stickers. Do not paste a second `plugins:` key into your Hermes config file:
+# Inherited Telegram configuration example for the pre-Matrix implementation. This is not Matrix configuration.
+# Do not paste a second `plugins:` key into your Hermes config file:
 # put `entries:` under the `plugins:` section you already have and keep `enabled:`, or use `hermes config set`.
 plugins:
   enabled:

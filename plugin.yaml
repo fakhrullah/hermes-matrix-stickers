@@ -1,10 +1,10 @@
 name: telegram-stickers
 version: 1.2.0
 manifest_version: 1
-description: "Lets the agent answer with stickers from Telegram packs its owner lists or sends the bot, with default packs out of the box: picks by meaning or emoji, replies in the current chat and forum topic, avoids repeats, with per-chat pacing and an off switch."
+description: "Matrix-focused fork of the Hermes Agent Telegram sticker plugin. Matrix integration is under development."
 author: "churnast"
 license: MIT
-homepage: "https://github.com/churnast/hermes-telegram-stickers"
+homepage: "https://github.com/fakhrullah/hermes-matrix-stickers"
 tags: [telegram, stickers, gateway, vision]
 requires_hermes: ">=0.20.6"
 provides_tools:

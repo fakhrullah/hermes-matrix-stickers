@@ -1,5 +1,5 @@
 name: Feature request
-description: An idea that would make the plugin more useful.
+description: Propose a Matrix integration feature or development improvement.
 labels: [enhancement]
 body:
   - type: textarea

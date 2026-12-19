@@ -1,5 +1,5 @@
 name: Bug report
-description: Something does not work the way the README says.
+description: Report a problem with the inherited implementation or development setup.
 labels: [bug]
 body:
   - type: markdown

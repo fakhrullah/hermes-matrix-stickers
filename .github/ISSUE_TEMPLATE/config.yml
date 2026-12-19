@@ -1,8 +1,8 @@
 blank_issues_enabled: false
 contact_links:
   - name: Question or idea
-    url: https://github.com/churnast/hermes-telegram-stickers/discussions
-    about: Ask how to set it up or share an idea in Discussions.
+    url: https://github.com/fakhrullah/hermes-matrix-stickers/issues
+    about: Ask questions or propose ideas for the Matrix-focused fork.
   - name: Security problem
-    url: https://github.com/churnast/hermes-telegram-stickers/security/advisories/new
+    url: https://github.com/fakhrullah/hermes-matrix-stickers/security/advisories/new
     about: Please report security issues privately, not in a public issue.
