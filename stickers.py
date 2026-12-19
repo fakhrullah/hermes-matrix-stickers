@@ -453,7 +453,7 @@ def without(catalog: dict[str, Any], banned: set[str]) -> dict[str, Any]:
     if not banned:
         return catalog
     view = dict(catalog)
-    view["packs"] = {name: {**pack, "stickers": [s for s in pack["stickers"] if s.get("uid") not in banned]}
+    view["packs"] = {name: {**pack, "stickers": [s for s in pack["stickers"] if sticker_id(name, s) not in banned]}
                      for name, pack in catalog.get("packs", {}).items()}
     return view
 
@@ -839,7 +839,7 @@ class StickerService:
     def find(self, args: dict[str, Any]) -> dict[str, Any]:
         catalog, descriptions = self.loaded()
         catalog = without(catalog, self.banned())
-        packs = self.packs()
+        packs = catalog["pack_list"]
         emoji = str(args.get("emoji") or "").strip()[:MAX_EMOJI_CHARS]
         query = str(args.get("query") or "").strip()[:MAX_QUERY_CHARS]
         pack = str(args.get("pack") or "").strip()[:MAX_QUERY_CHARS]
@@ -956,7 +956,7 @@ class StickerService:
         catalog, descriptions = self.loaded()
         catalog = without(catalog, self.banned())
         recent = list(memory.get("recent") or [])
-        name, sticker = pick(catalog, self.packs(), str(args.get("sticker") or ""), self._rng,
+        name, sticker = pick(catalog, catalog["pack_list"], str(args.get("sticker") or ""), self._rng,
                              descriptions=descriptions, avoid=recent)
         body = str(sticker.get("title") or sticker["file"])[:120]
         try:

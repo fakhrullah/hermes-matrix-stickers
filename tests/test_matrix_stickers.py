@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import random
 import sys
 import tempfile
@@ -86,6 +87,25 @@ class PackTests(unittest.TestCase):
 
 
 class SendTests(unittest.TestCase):
+    def test_custom_pack_path_supports_search_send_and_ban(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            pack = Path(tmp) / "local-pack"
+            pack.mkdir()
+            (pack / "coffee.png").write_bytes(b"image")
+            (pack / "index.json").write_text(json.dumps({
+                "pack": "coffee-reactions", "stickers": [{
+                    "file": "coffee.png", "uid": "custom-coffee", "emoji": "☕", "title": "Coffee break",
+                }],
+            }), encoding="utf-8")
+            service = make_service(tmp, config={"packs": [str(pack)], "cooldown_seconds": 0,
+                                                "min_messages_between": 0})
+            self.assertEqual(service.find({"query": "coffee"})["stickers"][0]["id"], "coffee-reactions:1")
+            self.assertEqual(service.send({"sticker": "☕"})["sticker"], "coffee-reactions:1")
+            service.settings({"action": "ban", "sticker": "coffee-reactions:1"})
+            self.assertEqual(service.find({"query": "coffee"})["stickers"], [])
+            with self.assertRaises(st.StickerError):
+                service.send({"sticker": "coffee-reactions:1"})
+
     def test_send_uses_native_sticker_transport_and_reply_thread(self):
         with tempfile.TemporaryDirectory() as tmp:
             sender = FakeSender()
