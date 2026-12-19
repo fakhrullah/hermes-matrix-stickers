@@ -1,0 +1,178 @@
+{
+  "pack": "reactions",
+  "title": "Reaction Stickers",
+  "description": "Ten sample reaction stickers for testing the Matrix sticker plugin.",
+  "stickers": [
+    {
+      "n": 1,
+      "file": "good-job.png",
+      "title": "Good Job",
+      "jp": "Good Job",
+      "mood": "good-job",
+      "when": "Use to congratulate someone, praise good work, or give tsundere approval.",
+      "tags": [
+        "financial_approval",
+        "soft",
+        "proud",
+        "congratulations",
+        "praise",
+        "approval"
+      ],
+      "description": "A character giving reserved approval: Good Job. Use to congratulate, praise good work, acknowledge success, well done, nice job, thumbs up, proud, approval.",
+      "emoji": "👏"
+    },
+    {
+      "n": 2,
+      "file": "facepalm.png",
+      "title": "Facepalm",
+      "jp": "Facepalm",
+      "mood": "facepalm",
+      "when": "Use when documents are missing, an audit needs attention, or something is exasperating.",
+      "tags": [
+        "audit_problem",
+        "annoyed",
+        "facepalm",
+        "ugh",
+        "paperwork"
+      ],
+      "description": "A character facepalming with exasperation. Use for facepalm, smh, annoyed, frustrated, ugh, missing documents, paperwork problem, audit issue, what a mess.",
+      "emoji": "🤦"
+    },
+    {
+      "n": 3,
+      "file": "ada-soalan.png",
+      "title": "Ada Soalan",
+      "jp": "Ada Soalan",
+      "mood": "ada-soalan",
+      "when": "Use when questioning a receipt, number, or financial decision.",
+      "tags": [
+        "financial_suspicion",
+        "skeptical",
+        "thinking",
+        "tsukkomi",
+        "questioning"
+      ],
+      "description": "A character looking skeptical with one eyebrow raised: Ada Soalan (any questions?). Use for questioning, suspicious, skeptical, thinking, hmm, really, receipt check, explain this.",
+      "emoji": "🤨"
+    },
+    {
+      "n": 4,
+      "file": "approved.png",
+      "title": "Approved",
+      "jp": "Approved",
+      "mood": "approved",
+      "when": "Use to acknowledge a good financial decision with reserved, tsundere approval.",
+      "tags": [
+        "financial_approval",
+        "proud",
+        "approved",
+        "okay",
+        "yes"
+      ],
+      "description": "A character giving a cool, reserved stamp of approval: Approved. Use for approved, okay, yes, agree, accepted, looks good, sign-off, permission granted.",
+      "emoji": "✅"
+    },
+    {
+      "n": 5,
+      "file": "kecewa.png",
+      "title": "Kecewa",
+      "jp": "Kecewa",
+      "mood": "kecewa",
+      "when": "Use when let down, disappointed, or an audit issue appears.",
+      "tags": [
+        "audit_problem",
+        "annoyed",
+        "disappointed",
+        "sad",
+        "upset"
+      ],
+      "description": "A character looking disappointed and let down: Kecewa. Use for disappointed, sad, upset, let down, oh no, that is unfortunate, failed, bad news.",
+      "emoji": "😞"
+    },
+    {
+      "n": 6,
+      "file": "kopi.png",
+      "title": "Kopi",
+      "jp": "Kopi",
+      "mood": "kopi",
+      "when": "Use while handling reports, calculations, or other finance tasks; coffee break.",
+      "tags": [
+        "finance_working",
+        "tired",
+        "soft",
+        "coffee",
+        "break"
+      ],
+      "description": "A character with a cup of coffee: Kopi. Use for coffee break, tired, sleepy, working late, long reports, take a break, need coffee, grinding through tasks.",
+      "emoji": "☕"
+    },
+    {
+      "n": 7,
+      "file": "idea.png",
+      "title": "Idea",
+      "jp": "Idea",
+      "mood": "idea",
+      "when": "Use to react positively to a new purchase order or business opportunity.",
+      "tags": [
+        "new_business",
+        "thinking",
+        "idea",
+        "lightbulb",
+        "insight"
+      ],
+      "description": "A character having a bright idea with a lightbulb moment: Idea. Use for idea, insight, suggestion, new plan, good thought, lightbulb, smart, innovation.",
+      "emoji": "💡"
+    },
+    {
+      "n": 8,
+      "file": "semangat.png",
+      "title": "Semangat",
+      "jp": "Semangat",
+      "mood": "semangat",
+      "when": "Use while handling reports, calculations, or other finance tasks; encouragement.",
+      "tags": [
+        "finance_working",
+        "proud",
+        "soft",
+        "encouragement",
+        "motivation"
+      ],
+      "description": "A character fired up and encouraging: Semangat (spirit / go for it). Use for encouragement, keep going, motivation, you can do it, lets go, energized, strong.",
+      "emoji": "💪"
+    },
+    {
+      "n": 9,
+      "file": "malu.png",
+      "title": "Malu",
+      "jp": "Malu",
+      "mood": "malu",
+      "when": "Use when flustered, shy, or embarrassed by praise.",
+      "tags": [
+        "financial_approval",
+        "soft",
+        "shy",
+        "blush",
+        "embarrassed"
+      ],
+      "description": "A character blushing and flustered: Malu (shy / embarrassed). Use for shy, embarrassed, blush, awkward, flustered, aww, stop it, praise makes me shy.",
+      "emoji": "😳"
+    },
+    {
+      "n": 10,
+      "file": "no.png",
+      "title": "No",
+      "jp": "No",
+      "mood": "no",
+      "when": "Use to challenge unnecessary or over-budget spending.",
+      "tags": [
+        "spending_angry",
+        "dismissive",
+        "annoyed",
+        "tsukkomi",
+        "no"
+      ],
+      "description": "A character crossing her arms in refusal: No. Use for no, nope, reject, refuse, disagree, stop, do not spend, over budget, bad idea, denied.",
+      "emoji": "❌"
+    }
+  ]
+}
