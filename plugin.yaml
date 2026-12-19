@@ -1,77 +1,49 @@
-name: telegram-stickers
-version: 1.2.0
+name: matrix-stickers
+version: 1.0.0
 manifest_version: 1
-description: "Matrix-focused fork of the Hermes Agent Telegram sticker plugin. Matrix integration is under development."
-author: "churnast"
+description: "Lets the agent answer with native Matrix sticker events (MSC2545 m.sticker, not image/file messages) from local sticker packs, picked by meaning or emoji, with replies/threads, recent-pick avoidance, per-room pacing and an off switch."
+author: "fakhrullah (adapted from churnast/hermes-telegram-stickers)"
 license: MIT
 homepage: "https://github.com/fakhrullah/hermes-matrix-stickers"
-tags: [telegram, stickers, gateway, vision]
-requires_hermes: ">=0.20.6"
+tags: [matrix, stickers, gateway, msc2545]
+requires_hermes: ">=1.0.4"
 provides_tools:
-  - telegram_sticker_find
-  - telegram_sticker_send
-  - telegram_sticker_mute
-  - telegram_sticker_settings
+  - matrix_sticker_find
+  - matrix_sticker_send
+  - matrix_sticker_mute
+  - matrix_sticker_settings
 provides_hooks:
   - pre_llm_call
 requires_env:
-  - name: TELEGRAM_BOT_TOKEN
-    description: "The bot token your Hermes Telegram gateway already uses. Stickers are sent as that bot."
-    url: "https://core.telegram.org/bots#how-do-i-create-a-bot"
+  - name: MATRIX_HOMESERVER
+    description: "The Matrix homeserver URL your Hermes Matrix gateway already uses."
+    secret: false
+  - name: MATRIX_ACCESS_TOKEN
+    description: "The Matrix access token your Hermes Matrix gateway already uses. Stickers are sent as that account."
     secret: true
 config_schema:
   packs:
     type: list
-    default: []
+    default: ["reactions"]
     label: "Sticker packs"
-    description: "Sticker set short names (the part after t.me/addstickers/) or full links, favourite first. Used before learned packs."
-  learn_packs:
-    type: bool
-    default: true
-    label: "Learn packs from stickers you send"
-    description: "On: a sticker you send the bot in a direct chat adds its pack (after settings.packs, newest first; it stays until '/stickers forget' or until Telegram says the pack is gone). Groups never count; forwarded stickers do not either, except on Hermes 0.20.6, which has no Telegram handlers for plugins. Anyone who messages the bot directly adds packs too, so on a bot several people use, turn this off. At most max_learned_packs packs are kept. Off: learned packs are not used or added."
-  default_packs:
-    type: bool
-    default: true
-    label: "Default packs"
-    description: "On: while there are no packs from settings.packs or learning, use four packs made by Telegram (TheFoods, MelieTheCavy, OfficeTurkey, Animals)."
-  setup:
-    type: bool
-    default: true
-    label: "Setup in the direct chat"
-    description: "On: after a fresh install, the agent asks the owner in their direct chat how often to send stickers there and in groups, and asks for stickers from packs they like (each one adds its pack). It pauses after three unanswered tries; 'set up stickers' or '/stickers setup' starts it again. An update of a plugin already in use does not start it. Off: no setup."
+    description: "Local sticker pack names (under this plugin's stickers/ dir, or under <HERMES_HOME>/assets/stickers/) or absolute directory paths. Each pack needs an index.json (or image files listed in it). The bundled sample pack is 'reactions' with 10 stickers."
   turn_hint:
     type: bool
     default: true
-    label: "Sticker hint on Telegram turns"
-    description: "On: on a Telegram turn where a sticker is allowed now (stickers on in the chat, pacing passed), the plugin appends a short hint to that turn's user message, so the agent may answer a joke, good news or a strong emotion with a sticker nobody asked for. Off: no hint; the agent sends stickers only when asked or when it thinks of them itself."
+    label: "Sticker hint on Matrix turns"
+    description: "On: on a Matrix turn where a sticker is allowed now (stickers on in the room, pacing passed), the plugin appends a short hint to that turn's user message, so the agent may answer a joke, good news or a strong emotion with a sticker nobody asked for. Off: no hint; the agent sends stickers only when asked or when it thinks of them itself."
   cooldown_seconds:
     type: int
     default: 20
-    label: "Cooldown per chat (seconds)"
-    description: "Minimum gap between two stickers in the same chat. 0 turns it off."
+    label: "Cooldown per room (seconds)"
+    description: "Minimum gap between two stickers in the same Matrix room. 0 turns it off."
   min_messages_between:
     type: int
     default: 6
     label: "Messages between stickers"
-    description: "At least this many messages between two stickers in a chat, counted by Telegram message numbers, the bot's own messages included (in a direct chat, 6 is about every third message of the person). 0 turns this limit off."
-  max_learned_packs:
-    type: int
-    default: 100
-    label: "Most learned packs"
-    description: "At most this many learned packs are kept. Once there are that many, a sticker from a new pack adds nothing until '/stickers forget' removes one (the setup and '/stickers' in a direct chat say so); packs learned before are never dropped, also when this is set lower. 0 means no limit."
-  describe_batch:
-    type: int
-    default: 30
-    label: "Stickers per /stickers describe"
-    description: "How many stickers one '/stickers describe' (or 'describe again') run sends to the vision model, one image each."
+    description: "At least this many Matrix turns in a room between two stickers. 0 turns this limit off."
   allow_other_chats:
     type: bool
     default: false
-    label: "Allow other chats"
-    description: "Off: stickers go only to the chat of the current turn. On: the agent may pass any chat_id."
-  api_base:
-    type: str
-    default: "https://api.telegram.org"
-    label: "Bot API base URL"
-    description: "Change only if your gateway uses a self-hosted Bot API server."
+    label: "Allow other rooms"
+    description: "Off: stickers go only to the room of the current turn. On: the agent may pass any Matrix room_id."

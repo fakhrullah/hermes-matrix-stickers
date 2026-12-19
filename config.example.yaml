@@ -1,23 +1,15 @@
-# Inherited Telegram configuration example for the pre-Matrix implementation. This is not Matrix configuration.
-# Do not paste a second `plugins:` key into your Hermes config file:
-# put `entries:` under the `plugins:` section you already have and keep `enabled:`, or use `hermes config set`.
+# Example settings for matrix-stickers. Do not paste a second `plugins:` key into your
+# Hermes config file: put `entries:` under the `plugins:` section you already have and keep
+# `enabled:`, or use `hermes config set`.
 plugins:
   enabled:
-    - telegram-stickers             # written by `hermes plugins install ... --enable`; keep it
+    - matrix-stickers             # written by `hermes plugins install ... --enable`; keep it
   entries:
-    telegram-stickers:
+    matrix-stickers:
       settings:
-        packs:                      # favourite first: short names or t.me/addstickers/ links
-          - MyFavouritePack
-          - https://t.me/addstickers/AnotherPack
-        learn_packs: true           # stickers sent to the bot in a direct chat add their packs, after these
-        max_learned_packs: 100      # learned packs kept at most; 0 means no limit
-        default_packs: true         # four packs made by Telegram while there are no packs from the two above
-        setup: true                 # after a fresh install, a short setup in the owner's direct chat
-        turn_hint: true             # a short sticker hint on Telegram turns where a sticker is allowed now
-        min_messages_between: 6     # one sticker per 6 messages in a chat at most (Telegram message numbers,
-                                    # the bot's own included); 0 turns this limit off
-        cooldown_seconds: 20        # never two stickers within 20 seconds in a chat; 0 turns this limit off
-        describe_batch: 30          # stickers per /stickers describe run, one vision call each
-        allow_other_chats: false    # true lets the agent send to another chat by chat_id
-        # api_base: https://api.telegram.org   # only for a self-hosted Bot API server
+        packs:                    # pack names (under this plugin's stickers/ or HERMES_HOME/assets/stickers/)
+          - reactions                  # or absolute directory paths, favourite first
+        turn_hint: true           # a short sticker hint on Matrix turns where a sticker is allowed now
+        cooldown_seconds: 20      # never two stickers within 20 seconds in a room; 0 turns it off
+        min_messages_between: 6   # at least this many Matrix turns between stickers; 0 turns it off
+        allow_other_chats: false  # true lets the agent send to another room by room id
