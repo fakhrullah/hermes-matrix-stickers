@@ -1,47 +1,222 @@
 # Hermes Matrix Stickers
 
-Hermes Matrix Stickers aims to bring context-aware sticker selection and sending to Hermes Agent's Matrix gateway.
+Lets your Hermes agent answer with **native Matrix sticker events** (`m.sticker`, MSC2545) —
+not `m.image` or `m.file` room messages — from local sticker packs. Stickers are sent through
+the live Matrix gateway adapter, so they use the same mautrix connection and E2EE session as
+your bot and render as real stickers in clients that support MSC2545 (Element, Element X,
+Fluffychat, etc.).
 
-**Status: work in progress.** This repository currently contains the inherited Telegram implementation. Matrix support has not been implemented yet, and the existing plugin is not a Matrix sticker plugin.
+Maintained by fakhrullah as an independent fork of [churnast/hermes-telegram-stickers](https://github.com/churnast/hermes-telegram-stickers) (MIT). The Matrix implementation is based on the maintainer’s working checkout, tested with Hermes Agent v1.0.4.
 
-## Planned features
+## Features
 
-- Select stickers by meaning, emoji, and reaction.
-- Send stickers into the relevant Matrix room and conversation.
-- Configure sticker collections and room-level preferences.
-- Pace sticker use and avoid repetition.
-- Support Matrix media conventions, thumbnails, upload limits, and client rendering differences.
-- Investigate encrypted rooms and Megolm compatibility.
+- **Native Matrix stickers**: `matrix_sticker_send` uploads the image and sends an `m.sticker`
+  event, replying to the message you are answering and in the same thread when applicable.
+- **Encrypted rooms**: when the Matrix adapter has E2EE enabled (`MATRIX_E2EE_MODE=optional` or
+  `required`), the image attachment is encrypted and the `m.sticker` event is Megolm-encrypted
+  with inner type `m.sticker`.
+- **Pick by meaning, emoji, or id**: finds a sticker from local pack metadata (`title`, `when`,
+  `tags`, `description`) with reaction-word matching.
+- **Pacing and off switch**: per-room cooldown, minimum turns between stickers, recent-pick
+  avoidance, mute a room, ban individual stickers.
+- **Proactive hint**: on allowed Matrix turns, a `pre_llm_call` hook adds a short hint so the
+  agent may use a sticker on jokes, good news, or strong emotions.
+- **Bundled sample pack**: 10 stickers in `stickers/reactions/` so you can test immediately.
 
-These are development goals, not claims about current functionality.
+## Requirements
 
-## Project lineage
+- Hermes Agent v1.0.4 or newer with the Matrix gateway connected and working.
+- `plugins.isolation: in_process` (the Hermes default). The plugin talks to the live Matrix
+  adapter in the gateway process, so it cannot run in the separate plugin host.
+- For encrypted Matrix rooms (recommended for DMs): Matrix E2EE dependencies installed
+  (`hermes pm install --extra matrix-e2ee`) and:
 
-This project is an independent fork of [Hermes Telegram Stickers](https://github.com/churnast/hermes-telegram-stickers), originally developed by churnast and licensed under the MIT License. This fork is maintained by fakhrullah and is being adapted for the Matrix platform. The fork retains the upstream Git history and its existing Telegram implementation as a development baseline. There is no upstream endorsement.
+  ```bash
+  hermes config set platforms.matrix.e2ee_mode optional
+  # or in your profile's .env:
+  # MATRIX_E2EE_MODE=optional
+  ```
 
-The baseline is upstream commit [`210ce860a06ed24b87f34d9c418f544d2afde4f0`](https://github.com/churnast/hermes-telegram-stickers/tree/210ce860a06ed24b87f34d9c418f544d2afde4f0). For details about the inherited Telegram behavior, see the [original README at that commit](https://github.com/churnast/hermes-telegram-stickers/blob/210ce860a06ed24b87f34d9c418f544d2afde4f0/README.md).
+## Install
 
-## Development
-
-The inherited tests and CI currently exercise the Telegram implementation. They are useful for tracking the state of the fork while Matrix support is developed.
+After the Matrix implementation has been published to GitHub:
 
 ```bash
-git clone https://github.com/fakhrullah/hermes-matrix-stickers.git
-cd hermes-matrix-stickers
-python -m pip install pytest ruff
-python -m pytest -c tests/pytest.ini --rootdir tests tests
-ruff check .
+hermes plugins install fakhrullah/hermes-matrix-stickers --enable
 ```
 
-See [CONTRIBUTING.md](CONTRIBUTING.md) for development and contribution guidance.
+Then restart the gateway (if `hermes gateway` is running in a terminal, stop and start it
+instead):
+
+```bash
+hermes gateway restart
+```
+
+Plugin tools are available in **new sessions** after the gateway reloads plugins. Send a new
+message to your Matrix bot in a fresh chat/session.
+
+You can also install from a local clone for development:
+
+```bash
+git clone https://github.com/fakhrullah/hermes-matrix-stickers.git ~/Projects/hermes-matrix-stickers
+mkdir -p ~/.hermes/plugins
+ln -s ~/Projects/hermes-matrix-stickers ~/.hermes/plugins/matrix-stickers
+hermes plugins enable matrix-stickers
+hermes gateway restart
+```
+
+For a named Hermes profile, put the symlink under that profile's `plugins/` directory instead
+(`<HERMES_HOME>/plugins/matrix-stickers`).
+
+## Configuration
+
+Set plugin settings with `hermes plugins config matrix-stickers` or `hermes config set`:
+
+```bash
+hermes config set plugins.entries.matrix-stickers.settings.packs '["reactions"]'
+hermes config set plugins.entries.matrix-stickers.settings.cooldown_seconds 20
+hermes config set plugins.entries.matrix-stickers.settings.min_messages_between 6
+```
+
+| Setting | Default | What it does |
+| --- | --- | --- |
+| `packs` | `["reactions"]` | Pack names or absolute paths, favourite first. Names resolve under the plugin's `stickers/` dir or `<HERMES_HOME>/assets/stickers/`. |
+| `turn_hint` | `true` | Append a short sticker hint on Matrix turns where a sticker is allowed now. |
+| `cooldown_seconds` | `20` | Minimum seconds between two stickers in a room; `0` disables. |
+| `min_messages_between` | `6` | Minimum Matrix turns between stickers in a room; `0` disables. |
+| `allow_other_chats` | `false` | Allow the agent to send to another room by `chat_id` (a Matrix room ID). |
+
+See [`config.example.yaml`](config.example.yaml) for a copy-paste example.
+
+If you previously installed the Telegram version, disable that plugin and enable `matrix-stickers` in your Matrix profile. Configure Matrix packs and preferences under `plugins.entries.matrix-stickers.settings`. Matrix state lives in `<HERMES_HOME>/plugin-data/matrix-stickers/`.
+
+## Sticker packs
+
+A pack is a local directory containing images and an `index.json`:
+
+```json
+{
+  "pack": "reactions",
+  "title": "Reaction Stickers",
+  "stickers": [
+    {
+      "file": "good-job.png",
+      "title": "Good Job",
+      "emoji": "👏",
+      "when": "Use to congratulate someone or praise good work.",
+      "tags": ["proud", "approval"],
+      "description": "A character giving reserved approval: Good Job. Use to congratulate, praise good work..."
+    }
+  ]
+}
+```
+
+Image files are resolved relative to the pack directory (`file`, `filename`, or `path`). Supported
+formats: PNG, WebP, JPEG, GIF. If `description` is omitted, it is built from `title`, `when`, and
+`tags`. (`emoji` defaults to 🙂.)
+
+### Use the bundled `reactions` sample pack
+
+The repo ships `stickers/reactions/` with 10 sample stickers (`good-job`, `facepalm`, `ada-soalan`,
+`approved`, `kecewa`, `kopi`, `idea`, `semangat`, `malu`, `no`). It is enabled by default.
+
+### Use your own pack
+
+1. Create a directory, e.g. `<HERMES_HOME>/assets/stickers/my_pack/`.
+2. Add transparent PNG/WebP stickers and an `index.json` as above.
+3. Add the pack to settings:
+
+```bash
+hermes config set plugins.entries.matrix-stickers.settings.packs '["my_pack"]'
+```
+
+You can also add absolute paths:
+
+```bash
+hermes config set plugins.entries.matrix-stickers.settings.packs '["/home/you/stickers/my_pack"]'
+```
+
+## Tools
+
+| Tool | What it does |
+| --- | --- |
+| `matrix_sticker_find` | List packs/emojis, or search stickers by words/emoji/pack. Returns ids like `reactions:1`. |
+| `matrix_sticker_send` | Send one sticker (`sticker`: words, emoji, or id) as a native `m.sticker` in the current Matrix room, as a reply/thread. |
+| `matrix_sticker_mute` | Switch stickers off in the current room. |
+| `matrix_sticker_settings` | `list`, `pace` (`where`: here/direct/groups; `every`: rarely/sometimes/often/number/off/on/on_request/same), `ban`/`unban`. |
+
+Example agent requests:
+
+- "send me a facepalm sticker using matrix_sticker_send"
+- "send a coffee sticker"
+- "stop sending stickers here" (agent calls `matrix_sticker_mute`)
+
+## `/stickers` command
+
+| Command | What it does |
+| --- | --- |
+| `/stickers` | Show packs, sticker count, whether stickers are on here, pacing settings. |
+| `/stickers sync` | Reload the local pack files. |
+| `/stickers off` / `/stickers on` | Mute/unmute stickers in this room. |
+| `/stickers off <room_id>` / `/stickers on <room_id>` | Mute/unmute another room (direct chat with the bot only). |
+| `/stickers ban <id>` / `/stickers unban <id>` | Ban/unban a sticker (direct chat only). |
+| `/stickers describe` | Show how many stickers have descriptions from index.json. |
+
+## Matrix transport details
+
+`matrix_sticker_send` calls `matrix_transport.send_sticker_via_gateway`, which:
+
+1. Resolves this profile's live `MatrixAdapter` from the gateway runner.
+2. Schedules the send on the gateway event loop.
+3. Reads the local sticker file, encrypts the attachment if the room is encrypted, and uploads it.
+4. Sends `client.send_message_event(RoomID(room_id), EventType.STICKER, content)` with
+   `body`, `url`/`file`, `info` (`mimetype`, `size`, `w`, `h`), and optional `m.relates_to`
+   reply/thread metadata.
+5. With mautrix E2EE active, the event is encrypted with inner type `m.sticker` (raw event type
+   `m.room.encrypted`), never as `m.image` or `m.file`.
 
 ## Privacy and safety
 
-The inherited implementation uses the Telegram Bot API and the Telegram bot token already configured in Hermes. It stores sticker metadata and settings in Hermes plugin data, and can send images to Hermes' configured vision provider when descriptions are requested. Review the [upstream privacy and safety documentation](https://github.com/churnast/hermes-telegram-stickers/blob/210ce860a06ed24b87f34d9c418f544d2afde4f0/README.md#-privacy-and-safety) for the full inherited behavior. Matrix-specific data handling will be documented as that integration is implemented.
+- The plugin checks the `MATRIX_HOMESERVER` and `MATRIX_ACCESS_TOKEN` credentials through Hermes' secret scope when available. Sends use the connected Matrix adapter for the active profile, and tool errors redact the access token.
+- Sticker images and `index.json` metadata are read from configured local pack directories. Descriptions come from the local metadata. `/stickers describe` reports description coverage.
+- Sending uploads the selected image to the Matrix homeserver and sends a sticker event. For encrypted rooms, the adapter and mautrix provide attachment and event encryption. An encryption lookup failure stops the upload.
+- Room mute settings, sticker bans, pacing, and recent sticker IDs are stored in `state.json` in the Matrix plugin data directory. The `pre_llm_call` hook reads the current Matrix session and message to decide whether to offer a sticker or settings hint.
+- Sends default to the current room. `allow_other_chats: true` permits sending to another room. Direct chats are treated as owner contexts for pack and room settings, so configure Hermes' Matrix gateway access controls accordingly.
 
-## Project documents
+## Troubleshooting
 
-- [Changelog](CHANGELOG.md)
-- [Security policy](SECURITY.md)
-- [License](LICENSE)
-- [Third-party notices](THIRD_PARTY_NOTICES.md)
+- **"no live Matrix adapter"**: make sure the Matrix gateway is connected for this profile and
+  `plugins.isolation` is `in_process`.
+- **Stickers don't appear / encrypted warning**: enable E2EE (see Requirements). If the bot
+  device was created without a recovery key, Element may label it "not cross-signed"; messages
+  still decrypt, but you can set `MATRIX_RECOVERY_KEY` (or `MATRIX_RECOVERY_KEY_OUTPUT_FILE`) if
+  you want cross-signing verification.
+- **No sticker tools in an existing chat**: start a new session after installing/enabling, or
+  restart the gateway.
+- **First sticker blocked by pacing**: defaults allow one sticker every 20 seconds / 6 turns;
+  lower `cooldown_seconds` and `min_messages_between` for testing.
+- **Private core import warning in `hermes plugins validate`**: the plugin uses Hermes's live
+  gateway runner/adapter internals to send from the correct profile and E2EE session; this is
+  expected and may need updates if Hermes internals move.
+
+## Development
+
+```bash
+python3 -m unittest discover -s tests -v
+hermes plugins doctor . --ci
+hermes plugins validate .
+```
+
+The reference implementation was tested against Hermes Agent v1.0.4 with Python 3.14 and the mautrix E2EE gateway. This fork includes offline tests for the ported implementation.
+
+## Project lineage
+
+The upstream fork baseline is [commit 210ce860](https://github.com/churnast/hermes-telegram-stickers/tree/210ce860a06ed24b87f34d9c418f544d2afde4f0). The original Telegram documentation and history remain available there. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for the Matrix reference checkout and the sample pack provenance.
+
+See also [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md), and [SECURITY.md](SECURITY.md).
+
+## License
+
+MIT. Original Telegram design and matching logic © 2026 churnast
+([hermes-telegram-stickers](https://github.com/churnast/hermes-telegram-stickers)); Matrix
+adaptation contributions © 2026 the hermes-matrix-stickers contributors. See [LICENSE](LICENSE).

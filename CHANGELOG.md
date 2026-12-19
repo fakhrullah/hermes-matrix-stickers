@@ -10,6 +10,17 @@ All notable changes to this project are written down here. The format is based o
 - Establish the independent Matrix-focused fork and update project branding and documentation.
 - Remove inherited Telegram promotional media while preserving upstream history, attribution, and the MIT license.
 
+### Added
+- Port the tested Matrix implementation with native `m.sticker` sending via the live Hermes Matrix adapter, including replies, threads, and encrypted media.
+- Introduce the `matrix-stickers` plugin, local sticker packs, four Matrix sticker tools, `/stickers`, room pacing, mute controls, sticker bans, and the proactive turn hint.
+- Bundle a generic `reactions` sample pack and replace Telegram-specific CI and tests with Matrix regression coverage.
+
+### Fixed
+- Resolve configured pack directories to their catalog IDs for sticker matching and enforce bans using the public sticker ID.
+- Stop media uploads when the room encryption check fails.
+
+The following entries record the original Telegram project's releases and retain their upstream comparison links.
+
 ## [1.2.0] (2026-10-12)
 
 ### Removed

@@ -1,5 +1,5 @@
 name: Bug report
-description: Report a problem with the inherited implementation or development setup.
+description: Report a problem with the Matrix sticker plugin or development setup.
 labels: [bug]
 body:
   - type: markdown
@@ -16,7 +16,7 @@ body:
     id: plugin
     attributes:
       label: Plugin version
-      description: Output of `hermes plugins show telegram-stickers`, or the version in plugin.yaml.
+      description: Output of `hermes plugins show matrix-stickers`, or the version in plugin.yaml.
     validations:
       required: true
   - type: textarea

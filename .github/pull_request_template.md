@@ -2,9 +2,8 @@
 
 ## How it was tested
 
-- [ ] `python -m pytest -c tests/pytest.ini --rootdir tests tests`
-- [ ] `ruff check .`
-- [ ] `hermes plugins validate . --install-deps`
+- [ ] `python3 -m unittest discover -s tests -v`
+- [ ] `hermes plugins doctor . --ci` and `hermes plugins validate .` (when testing with Hermes)
 
 ## Checklist
 

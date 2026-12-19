@@ -14,4 +14,4 @@ Helpful details: affected commit, Hermes Agent version, steps to reproduce, and 
 
 ## In scope
 
-Exposure of the bot token, stickers sent to a chat other than the current one without `allow_other_chats`, and data sent anywhere except the Telegram Bot API and the vision provider configured in Hermes.
+Exposure of the Matrix access token, stickers sent to a room other than the current one without `allow_other_chats`, unintended access to local sticker files or room settings, and failures to protect media or events in encrypted rooms are in scope.
