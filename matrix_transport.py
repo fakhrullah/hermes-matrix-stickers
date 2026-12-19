@@ -194,8 +194,8 @@ async def send_sticker_on_adapter(adapter: Any, *, room_id: str, file_path: str,
     upload_data = data
     try:
         needs_encrypted = bool(await adapter._room_needs_encrypted_upload(room_id))
-    except Exception:
-        needs_encrypted = False
+    except Exception as exc:
+        raise MatrixTransportError(f"could not determine room encryption: {exc}") from exc
     if needs_encrypted:
         try:
             from mautrix.crypto.attachments import encrypt_attachment  # type: ignore

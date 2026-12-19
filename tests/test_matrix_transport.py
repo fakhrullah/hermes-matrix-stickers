@@ -20,6 +20,23 @@ MESSAGE = "$msg1"
 
 
 class TransportTests(unittest.IsolatedAsyncioTestCase):
+    async def test_encryption_lookup_failure_prevents_upload(self):
+        class FakeClient:
+            async def upload_media(self, *args, **kwargs):
+                raise AssertionError("unexpected upload")
+
+        class FakeAdapter:
+            _client = FakeClient()
+
+            async def _room_needs_encrypted_upload(self, room_id):
+                raise RuntimeError("room state unavailable")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            path = Path(tmp) / "sticker.png"
+            path.write_bytes(b"\x89PNG\r\n\x1a\n" + b"\x00" * 40)
+            with self.assertRaisesRegex(mt.MatrixTransportError, "could not determine room encryption"):
+                await mt.send_sticker_on_adapter(FakeAdapter(), room_id=ROOM, file_path=str(path))
+
     def test_send_sticker_on_adapter_sends_m_sticker_not_m_image(self):
         # fake mautrix types + client to verify event type and content shape
         calls = []
