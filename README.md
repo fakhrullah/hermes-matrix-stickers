@@ -11,6 +11,9 @@ Maintained by fakhrullah as an independent fork of [churnast/hermes-telegram-sti
 > For now,
 > I am not submitting this plugin to the official Hermes plugin catalog.
 > It will be available directly from this GitHub repository.
+>
+> IMPORTANT:
+> I am not familiar with python - 90% code commit by me is vibe code
 
 ## Sticker examples
 
