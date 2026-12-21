@@ -8,6 +8,10 @@ Fluffychat, etc.).
 
 Maintained by fakhrullah as an independent fork of [churnast/hermes-telegram-stickers](https://github.com/churnast/hermes-telegram-stickers) (MIT). The Matrix implementation is based on the maintainer’s working checkout, tested with Hermes Agent v1.0.4.
 
+> For now,
+> I am not submitting this plugin to the official Hermes plugin catalog.
+> It will be available directly from this GitHub repository.
+
 ## Features
 
 - **Native Matrix stickers**: `matrix_sticker_send` uploads the image and sends an `m.sticker`
@@ -39,34 +43,44 @@ Maintained by fakhrullah as an independent fork of [churnast/hermes-telegram-sti
 
 ## Install
 
-After the Matrix implementation has been published to GitHub:
+Clone the repository directly into the default Hermes profile's plugin directory, then enable
+the plugin and restart the gateway:
 
 ```bash
-hermes plugins install fakhrullah/hermes-matrix-stickers --enable
+mkdir -p ~/.hermes/plugins
+git clone https://github.com/fakhrullah/hermes-matrix-stickers.git ~/.hermes/plugins/matrix-stickers
+hermes -p default plugins enable matrix-stickers
+hermes -p default gateway restart
 ```
 
-Then restart the gateway (if `hermes gateway` is running in a terminal, stop and start it
-instead):
+### Named Hermes profile
+
+For an existing named profile, replace `matrix` below with your profile name:
 
 ```bash
-hermes gateway restart
+mkdir -p ~/.hermes/profiles/matrix/plugins
+git clone https://github.com/fakhrullah/hermes-matrix-stickers.git ~/.hermes/profiles/matrix/plugins/matrix-stickers
+hermes -p matrix plugins enable matrix-stickers
+hermes -p matrix gateway restart
 ```
+
+If you use a custom Hermes home, clone into its `plugins/matrix-stickers` directory.
+
+If your gateway is running in a terminal, stop and start it instead of running the restart command.
 
 Plugin tools are available in **new sessions** after the gateway reloads plugins. Send a new
 message to your Matrix bot in a fresh chat/session.
 
-You can also install from a local clone for development:
+### Update
+
+Pull the latest changes and restart the gateway:
 
 ```bash
-git clone https://github.com/fakhrullah/hermes-matrix-stickers.git ~/Projects/hermes-matrix-stickers
-mkdir -p ~/.hermes/plugins
-ln -s ~/Projects/hermes-matrix-stickers ~/.hermes/plugins/matrix-stickers
-hermes plugins enable matrix-stickers
-hermes gateway restart
+git -C ~/.hermes/plugins/matrix-stickers pull --ff-only
+hermes -p default gateway restart
 ```
 
-For a named Hermes profile, put the symlink under that profile's `plugins/` directory instead
-(`<HERMES_HOME>/plugins/matrix-stickers`).
+For a named profile, use its plugin directory and profile name in the update commands.
 
 ## Configuration
 
