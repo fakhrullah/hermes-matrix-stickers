@@ -1,178 +1,77 @@
 {
-  "pack": "reactions",
-  "title": "Reaction Stickers",
-  "description": "Ten sample reaction stickers for testing the Matrix sticker plugin.",
+  "pack": "harimau-malaya",
+  "title": "Harimau Malaya — Reaction Stickers",
+  "description": "Ten expressive reaction stickers featuring a cute Malayan tiger wearing a black and yellow Malaysian jersey, illustrated in a hand-drawn coloured-pencil art style.",
   "stickers": [
     {
       "n": 1,
-      "file": "good-job.png",
-      "title": "Good Job",
-      "jp": "Good Job",
-      "mood": "good-job",
-      "when": "Use to congratulate someone, praise good work, or give tsundere approval.",
-      "tags": [
-        "financial_approval",
-        "soft",
-        "proud",
-        "congratulations",
-        "praise",
-        "approval"
-      ],
-      "description": "A character giving reserved approval: Good Job. Use to congratulate, praise good work, acknowledge success, well done, nice job, thumbs up, proud, approval.",
-      "emoji": "👏"
+      "file": "greeting.webp",
+      "title": "Hi!",
+      "description": "A cheerful Malayan tiger smiling brightly and waving its paw with yellow excitement marks. Use for hello, hi, greetings, welcome, or starting a friendly conversation.",
+      "emoji": "👋"
     },
     {
       "n": 2,
-      "file": "facepalm.png",
-      "title": "Facepalm",
-      "jp": "Facepalm",
-      "mood": "facepalm",
-      "when": "Use when documents are missing, an audit needs attention, or something is exasperating.",
-      "tags": [
-        "audit_problem",
-        "annoyed",
-        "facepalm",
-        "ugh",
-        "paperwork"
-      ],
-      "description": "A character facepalming with exasperation. Use for facepalm, smh, annoyed, frustrated, ugh, missing documents, paperwork problem, audit issue, what a mess.",
-      "emoji": "🤦"
+      "file": "thumbs-up.webp",
+      "title": "OK!",
+      "description": "A confident Malayan tiger smiling with closed eyes and giving a big thumbs-up, accompanied by a golden sparkle. Use for OK, understood, agreed, approved, good job, or sounds good.",
+      "emoji": "👍"
     },
     {
       "n": 3,
-      "file": "ada-soalan.png",
-      "title": "Ada Soalan",
-      "jp": "Ada Soalan",
-      "mood": "ada-soalan",
-      "when": "Use when questioning a receipt, number, or financial decision.",
-      "tags": [
-        "financial_suspicion",
-        "skeptical",
-        "thinking",
-        "tsukkomi",
-        "questioning"
-      ],
-      "description": "A character looking skeptical with one eyebrow raised: Ada Soalan (any questions?). Use for questioning, suspicious, skeptical, thinking, hmm, really, receipt check, explain this.",
-      "emoji": "🤨"
+      "file": "heart-hug.webp",
+      "title": "Love and Appreciation",
+      "description": "An adorable Malayan tiger hugging a giant pink heart with closed smiling eyes, blushing cheeks, and small floating hearts. Use for thank you, love it, appreciate you, sending hugs, or showing emotional support.",
+      "emoji": "❤️"
     },
     {
       "n": 4,
-      "file": "approved.png",
-      "title": "Approved",
-      "jp": "Approved",
-      "mood": "approved",
-      "when": "Use to acknowledge a good financial decision with reserved, tsundere approval.",
-      "tags": [
-        "financial_approval",
-        "proud",
-        "approved",
-        "okay",
-        "yes"
-      ],
-      "description": "A character giving a cool, reserved stamp of approval: Approved. Use for approved, okay, yes, agree, accepted, looks good, sign-off, permission granted.",
-      "emoji": "✅"
+      "file": "laughing-hard.webp",
+      "title": "Laughing Hard",
+      "description": "A Malayan tiger rolling on its back while laughing uncontrollably, holding its stomach with tears of laughter flying from its eyes. Use for hilarious jokes, LOL, ROFL, funny mistakes, or playful conversations.",
+      "emoji": "🤣"
     },
     {
       "n": 5,
-      "file": "kecewa.png",
-      "title": "Kecewa",
-      "jp": "Kecewa",
-      "mood": "kecewa",
-      "when": "Use when let down, disappointed, or an audit issue appears.",
-      "tags": [
-        "audit_problem",
-        "annoyed",
-        "disappointed",
-        "sad",
-        "upset"
-      ],
-      "description": "A character looking disappointed and let down: Kecewa. Use for disappointed, sad, upset, let down, oh no, that is unfortunate, failed, bad news.",
-      "emoji": "😞"
+      "file": "dramatic-crying.webp",
+      "title": "Dramatic Crying",
+      "description": "A devastated Malayan tiger sitting down and crying dramatically with enormous waterfalls of tears forming a puddle underneath. Use for sad news, disappointment, failures, broken code, financial pain, or exaggerated emotional reactions.",
+      "emoji": "😭"
     },
     {
       "n": 6,
-      "file": "kopi.png",
-      "title": "Kopi",
-      "jp": "Kopi",
-      "mood": "kopi",
-      "when": "Use while handling reports, calculations, or other finance tasks; coffee break.",
-      "tags": [
-        "finance_working",
-        "tired",
-        "soft",
-        "coffee",
-        "break"
-      ],
-      "description": "A character with a cup of coffee: Kopi. Use for coffee break, tired, sleepy, working late, long reports, take a break, need coffee, grinding through tasks.",
-      "emoji": "☕"
+      "file": "shocked.webp",
+      "title": "Shocked",
+      "description": "A stunned Malayan tiger with enormous wide-open eyes, a dropped jaw, a sweat drop, and red exclamation marks. Use for shocking news, unexpected discoveries, unbelievable statements, sudden problems, or surprising plot twists.",
+      "emoji": "😱"
     },
     {
       "n": 7,
-      "file": "idea.png",
-      "title": "Idea",
-      "jp": "Idea",
-      "mood": "idea",
-      "when": "Use to react positively to a new purchase order or business opportunity.",
-      "tags": [
-        "new_business",
-        "thinking",
-        "idea",
-        "lightbulb",
-        "insight"
-      ],
-      "description": "A character having a bright idea with a lightbulb moment: Idea. Use for idea, insight, suggestion, new plan, good thought, lightbulb, smart, innovation.",
-      "emoji": "💡"
+      "file": "angry.webp",
+      "title": "Cute Rage",
+      "description": "An angry Malayan tiger crossing its paws with a fierce pout, a red anger mark on its forehead, steam clouds, and dramatic flames surrounding its body. Use for frustrating situations, repeated mistakes, annoying behaviour, disapproval, or playful anger.",
+      "emoji": "😡"
     },
     {
       "n": 8,
-      "file": "semangat.png",
-      "title": "Semangat",
-      "jp": "Semangat",
-      "mood": "semangat",
-      "when": "Use while handling reports, calculations, or other finance tasks; encouragement.",
-      "tags": [
-        "finance_working",
-        "proud",
-        "soft",
-        "encouragement",
-        "motivation"
-      ],
-      "description": "A character fired up and encouraging: Semangat (spirit / go for it). Use for encouragement, keep going, motivation, you can do it, lets go, energized, strong.",
-      "emoji": "💪"
+      "file": "side-eye.webp",
+      "title": "Smug Side-Eye",
+      "description": "A smug Malayan tiger holding a black and yellow mug while giving a suspicious sideways glance and a knowing smirk. Use for sarcasm, playful roasting, suspicious claims, teasing, I told you so, or quietly judging a situation.",
+      "emoji": "😏"
     },
     {
       "n": 9,
-      "file": "malu.png",
-      "title": "Malu",
-      "jp": "Malu",
-      "mood": "malu",
-      "when": "Use when flustered, shy, or embarrassed by praise.",
-      "tags": [
-        "financial_approval",
-        "soft",
-        "shy",
-        "blush",
-        "embarrassed"
-      ],
-      "description": "A character blushing and flustered: Malu (shy / embarrassed). Use for shy, embarrassed, blush, awkward, flustered, aww, stop it, praise makes me shy.",
-      "emoji": "😳"
+      "file": "exhausted.webp",
+      "title": "Completely Exhausted",
+      "description": "An exhausted Malayan tiger lying completely flat on the floor with closed eyes, drooping paws, a small sigh cloud, and gloomy vertical lines above its head. Use for long workdays, late-night coding, overwhelming tasks, low energy, or needing a break.",
+      "emoji": "😩"
     },
     {
       "n": 10,
-      "file": "no.png",
-      "title": "No",
-      "jp": "No",
-      "mood": "no",
-      "when": "Use to challenge unnecessary or over-budget spending.",
-      "tags": [
-        "spending_angry",
-        "dismissive",
-        "annoyed",
-        "tsukkomi",
-        "no"
-      ],
-      "description": "A character crossing her arms in refusal: No. Use for no, nope, reject, refuse, disagree, stop, do not spend, over budget, bad idea, denied.",
-      "emoji": "❌"
+      "file": "popcorn-peeking.webp",
+      "title": "Watching the Drama",
+      "description": "A curious Malayan tiger secretly peeking from behind a wall while munching popcorn from a red and white striped container. Use for watching group chat drama, observing arguments, following gossip, silently reading messages, or waiting for an entertaining outcome.",
+      "emoji": "🍿"
     }
   ]
 }
