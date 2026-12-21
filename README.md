@@ -95,7 +95,7 @@ hermes config set plugins.entries.matrix-stickers.settings.min_messages_between 
 | Setting | Default | What it does |
 | --- | --- | --- |
 | `packs` | `["reactions"]` | Pack names or absolute paths, favourite first. Names resolve under the plugin's `stickers/` dir or `<HERMES_HOME>/assets/stickers/`. |
-| `turn_hint` | `true` | Append a short sticker hint on Matrix turns where a sticker is allowed now. |
+| `turn_hint` | `true` | Encourage the agent to use stickers naturally on eligible Matrix turns. |
 | `cooldown_seconds` | `20` | Minimum seconds between two stickers in a room; `0` disables. |
 | `min_messages_between` | `6` | Minimum Matrix turns between stickers in a room; `0` disables. |
 | `allow_other_chats` | `false` | Allow the agent to send to another room by `chat_id` (a Matrix room ID). |
@@ -103,6 +103,21 @@ hermes config set plugins.entries.matrix-stickers.settings.min_messages_between 
 See [`config.example.yaml`](config.example.yaml) for a copy-paste example.
 
 If you previously installed the Telegram version, disable that plugin and enable `matrix-stickers` in your Matrix profile. Configure Matrix packs and preferences under `plugins.entries.matrix-stickers.settings`. Matrix state lives in `<HERMES_HOME>/plugin-data/matrix-stickers/`.
+
+### Sticker hints (`turn_hint`)
+
+- `true` (default) — Hermes receives a short reminder in its context when a sticker is allowed in the current Matrix room. It may use a sticker to react to jokes, playful conversations, or good news.
+- `false` — Disables the proactive sticker reminder. Hermes can still send stickers when you ask for one or when it decides to use one on its own.
+
+For example, if you say "I finally passed my exam!", enabling `turn_hint` makes Hermes more likely to respond with a congratulatory sticker.
+
+Room mute settings, cooldown, and minimum message spacing apply in both modes. Sticker-related messages can also trigger a separate reminder to manage sticker settings.
+
+To disable the proactive reminder:
+
+```bash
+hermes config set plugins.entries.matrix-stickers.settings.turn_hint false
+```
 
 ## Sticker packs
 
