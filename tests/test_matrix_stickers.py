@@ -52,9 +52,9 @@ class PackTests(unittest.TestCase):
     def test_bundled_reactions_pack_has_ten_stickers(self):
         catalog, descriptions, skipped = st.load_catalog(["reactions"])
         self.assertEqual(skipped, {})
-        self.assertEqual(catalog["pack_list"], ["reactions"])
-        pack = catalog["packs"]["reactions"]
-        self.assertEqual(pack["title"], "Reaction Stickers")
+        self.assertEqual(catalog["pack_list"], ["harimau-malaya"])
+        pack = catalog["packs"]["harimau-malaya"]
+        self.assertEqual(pack["title"], "Harimau Malaya — Reaction Stickers")
         self.assertEqual(len(pack["stickers"]), 10)
         self.assertEqual(len(descriptions), 10)
         for s in pack["stickers"]:
@@ -69,20 +69,20 @@ class PackTests(unittest.TestCase):
             service = make_service(tmp)
             out = service.find({})
             self.assertEqual(out["total_packs"], 1)
-            self.assertEqual(out["packs"][0]["pack"], "reactions")
+            self.assertEqual(out["packs"][0]["pack"], "harimau-malaya")
             self.assertEqual(out["packs"][0]["count"], 10)
 
     def test_find_by_word_and_emoji(self):
         with tempfile.TemporaryDirectory() as tmp:
             service = make_service(tmp)
-            out = service.find({"query": "facepalm"})
-            self.assertEqual(out["stickers"][0]["id"], "reactions:2")
-            out = service.find({"emoji": "☕"})
-            self.assertEqual(out["stickers"][0]["id"], "reactions:6")
-            out = service.find({"query": "congratulations good job"})
-            self.assertEqual(out["stickers"][0]["id"], "reactions:1")
-            out = service.find({"emoji": "😭"})  # nearest feeling to sad/disappointed
-            self.assertTrue(out["stickers"])
+            out = service.find({"query": "laughing hard"})
+            self.assertEqual(out["stickers"][0]["id"], "harimau-malaya:4")
+            out = service.find({"emoji": "👍"})
+            self.assertEqual(out["stickers"][0]["id"], "harimau-malaya:2")
+            out = service.find({"query": "good job"})
+            self.assertEqual(out["stickers"][0]["id"], "harimau-malaya:2")
+            out = service.find({"emoji": "😞"})  # nearest feeling to disappointed
+            self.assertEqual(out["stickers"][0]["id"], "harimau-malaya:5")
             self.assertIn("nearest", out.get("hint", ""))
 
 
@@ -110,10 +110,10 @@ class SendTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp:
             sender = FakeSender()
             service = make_service(tmp, sender=sender)
-            out = service.send({"sticker": "facepalm"})
+            out = service.send({"sticker": "laughing hard"})
             self.assertTrue(out["success"])
             self.assertEqual(out["event_type"], "m.sticker")
-            self.assertEqual(out["sticker"], "reactions:2")
+            self.assertEqual(out["sticker"], "harimau-malaya:4")
             self.assertEqual(out["event_id"], "$event1")
             self.assertEqual(out["replied_to"], MESSAGE)
             self.assertEqual(len(sender.calls), 1)
@@ -121,7 +121,7 @@ class SendTests(unittest.TestCase):
             self.assertEqual(call["room_id"], ROOM)
             self.assertEqual(call["reply_to"], MESSAGE)
             self.assertEqual(call["thread_id"], ROOT_EVENT)
-            self.assertTrue(call["file_path"].endswith("facepalm.png"))
+            self.assertTrue(call["file_path"].endswith("laughing-hard.webp"))
 
     def test_cooldown_blocks_second_sticker(self):
         now = [1000.0]
@@ -139,12 +139,11 @@ class SendTests(unittest.TestCase):
 
     def test_recent_picks_are_avoided(self):
         with tempfile.TemporaryDirectory() as tmp:
-            service = make_service(tmp, sender=FakeSender(), rng=random.Random(42),
+            service = make_service(tmp, sender=FakeSender(), rng=random.Random(0),
                                    config={"cooldown_seconds": 0, "min_messages_between": 0})
-            seen = [service.send({"sticker": "approval"})["sticker"] for _ in range(4)]
-            # reactions:1 (good-job) and reactions:4 (approved) tie for "approval": the second pick avoids the first
-            self.assertEqual(set(seen[:2]), {"reactions:1", "reactions:4"})
-            self.assertNotEqual(seen[0], seen[1])
+            # All ten stickers match "tiger", so successive picks should stay fresh.
+            seen = [service.send({"sticker": "tiger"})["sticker"] for _ in range(4)]
+            self.assertEqual(len(set(seen)), 4)
 
     def test_mute_and_unmute_via_command(self):
         with tempfile.TemporaryDirectory() as tmp:
@@ -179,12 +178,14 @@ class SendTests(unittest.TestCase):
             out = service.settings({"action": "pace", "where": "here", "every": "rarely"})
             self.assertTrue(out["success"])
             self.assertEqual(service.state()["chats"][ROOM]["gap"], 6)
-            out = service.settings({"action": "ban", "sticker": "reactions:2"})
+            out = service.settings({"action": "ban", "sticker": "harimau-malaya:4"})
             self.assertTrue(out["banned"])
-            found = service.find({"query": "facepalm"})["stickers"]
-            self.assertFalse(any(s["id"] == "reactions:2" for s in found))
-            out = service.settings({"action": "unban", "sticker": "reactions:2"})
+            found = service.find({"query": "laughing hard"})["stickers"]
+            self.assertFalse(any(s["id"] == "harimau-malaya:4" for s in found))
+            out = service.settings({"action": "unban", "sticker": "harimau-malaya:4"})
             self.assertFalse(out["banned"])
+            found = service.find({"query": "laughing hard"})["stickers"]
+            self.assertEqual(found[0]["id"], "harimau-malaya:4")
             out = service.settings({"action": "pace", "where": "here", "every": "on_request"})
             self.assertTrue(out["on_request"])
             self.assertFalse(service.turn_hint("matrix", "u", "hello"))

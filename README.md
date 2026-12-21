@@ -25,7 +25,7 @@ Maintained by fakhrullah as an independent fork of [churnast/hermes-telegram-sti
   avoidance, mute a room, ban individual stickers.
 - **Proactive hint**: on allowed Matrix turns, a `pre_llm_call` hook adds a short hint so the
   agent may use a sticker on jokes, good news, or strong emotions.
-- **Bundled sample pack**: 10 stickers in `stickers/reactions/` so you can test immediately.
+- **Bundled sample pack**: 10 Harimau Malaya reaction stickers in `stickers/reactions/` so you can test immediately.
 
 ## Requirements
 
@@ -125,16 +125,16 @@ A pack is a local directory containing images and an `index.json`:
 
 ```json
 {
-  "pack": "reactions",
-  "title": "Reaction Stickers",
+  "pack": "harimau-malaya",
+  "title": "Harimau Malaya — Reaction Stickers",
   "stickers": [
     {
-      "file": "good-job.png",
-      "title": "Good Job",
-      "emoji": "👏",
+      "file": "thumbs-up.webp",
+      "title": "OK!",
+      "emoji": "👍",
       "when": "Use to congratulate someone or praise good work.",
-      "tags": ["proud", "approval"],
-      "description": "A character giving reserved approval: Good Job. Use to congratulate, praise good work..."
+      "tags": ["agreement", "approval"],
+      "description": "A smiling Malayan tiger giving a thumbs-up."
     }
   ]
 }
@@ -146,8 +146,10 @@ formats: PNG, WebP, JPEG, GIF. If `description` is omitted, it is built from `ti
 
 ### Use the bundled `reactions` sample pack
 
-The repo ships `stickers/reactions/` with 10 sample stickers (`good-job`, `facepalm`, `ada-soalan`,
-`approved`, `kecewa`, `kopi`, `idea`, `semangat`, `malu`, `no`). It is enabled by default.
+The repo ships the Harimau Malaya pack in `stickers/reactions/` with ten WebP stickers
+covering greetings, approval, appreciation, laughter, sadness, surprise, anger, side-eye,
+exhaustion, and watching the drama. It is enabled by default. The configured pack directory
+is `reactions`, and sticker IDs use the catalog name `harimau-malaya`.
 
 ### Use your own pack
 
@@ -169,7 +171,7 @@ hermes config set plugins.entries.matrix-stickers.settings.packs '["/home/you/st
 
 | Tool | What it does |
 | --- | --- |
-| `matrix_sticker_find` | List packs/emojis, or search stickers by words/emoji/pack. Returns ids like `reactions:1`. |
+| `matrix_sticker_find` | List packs/emojis, or search stickers by words/emoji/pack. Returns ids like `harimau-malaya:1`. |
 | `matrix_sticker_send` | Send one sticker (`sticker`: words, emoji, or id) as a native `m.sticker` in the current Matrix room, as a reply/thread. |
 | `matrix_sticker_mute` | Switch stickers off in the current room. |
 | `matrix_sticker_settings` | `list`, `pace` (`where`: here/direct/groups; `every`: rarely/sometimes/often/number/off/on/on_request/same), `ban`/`unban`. |

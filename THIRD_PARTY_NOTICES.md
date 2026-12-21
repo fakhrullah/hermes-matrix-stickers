@@ -12,6 +12,10 @@ Telegram promotional banners, demonstrations, and screenshots from the inherited
 
 The Matrix implementation and offline tests are based on the maintainer's tested `clean-working-hermes-matrix-stickers` checkout at commit `819f850df31b4c581459b08eef58a9f34c319739` (MIT). Its contributor copyright notice is included in [LICENSE](LICENSE).
 
-## Sample reaction stickers
+## Harimau Malaya reaction stickers (v1.1.0)
 
-The ten PNG files and their adapted `index.json` in `stickers/reactions/` come from the example agent profile sticker pack bundled in that same reference checkout for testing. The pack has been renamed for general use. The reference checkout contains no separate asset-level license or creator credit. Confirm the artwork's redistribution rights before publishing the sample pack.
+The ten WebP stickers and the source sticker sheet in `stickers/reactions/` are AI-generated artwork, credited to Gemini / ChatGPT in the [pack README](stickers/reactions/readme.md).
+
+## Previous sample reaction stickers (v1.0.0)
+
+The ten PNG files and their adapted `index.json` originally bundled in `stickers/reactions/` came from the example agent profile sticker pack in the Matrix reference checkout. The reference checkout contains no separate asset-level license or creator credit. The Harimau Malaya pack supersedes these files in v1.1.0.

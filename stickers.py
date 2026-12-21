@@ -500,7 +500,7 @@ def pick(catalog: dict[str, Any], packs: list[str], wanted: str, rng: random.Ran
     avoid = set(avoid)
     if not wanted:
         raise StickerError("Say which sticker: an emoji such as 😏, a few words like 'coffee break', "
-                           "or an id like 'reactions:1'.")
+                           "or an id like 'harimau-malaya:1'.")
     name, sep, index = wanted.rpartition(":")
     if sep and name and 0 < len(index) <= 6 and index.isascii() and index.isdigit():
         for sticker in catalog.get("packs", {}).get(name, {}).get("stickers", []):
@@ -1022,15 +1022,15 @@ class StickerService:
         if wanted in ("", "last"):
             if recent:
                 return recent[-1]
-            raise StickerError("No sticker was sent in this room yet; pass an id like 'reactions:1'.")
+            raise StickerError("No sticker was sent in this room yet; pass an id like 'harimau-malaya:1'.")
         if wanted == "previous":
             if len(recent) >= 2:
                 return recent[-2]
-            raise StickerError("No sticker before the last one in this room; pass an id like 'reactions:1'.")
+            raise StickerError("No sticker before the last one in this room; pass an id like 'harimau-malaya:1'.")
         catalog, _ = self.loaded()
         name, sep, index = wanted.rpartition(":")
         if not (sep and name and index.isdigit()):
-            raise StickerError("Pass a sticker id like 'reactions:1', or 'last'/'previous' right after a sticker.")
+            raise StickerError("Pass a sticker id like 'harimau-malaya:1', or 'last'/'previous' right after a sticker.")
         for sticker in catalog["packs"].get(name, {}).get("stickers", []):
             if sticker["i"] == int(index):
                 return f"{name}:{int(index)}"
@@ -1222,7 +1222,7 @@ class StickerService:
             if not self._owner_here():
                 raise StickerError("'/stickers ban' and '/stickers unban' work in a direct chat with the bot only.")
             if len(parts) < 2:
-                raise StickerError("Name a sticker id, e.g. '/stickers ban reactions:1'.")
+                raise StickerError("Name a sticker id, e.g. '/stickers ban harimau-malaya:1'.")
             sid = self._resolve_sticker_arg(parts[1])
             banned = sub == "ban"
 
