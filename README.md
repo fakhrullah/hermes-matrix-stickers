@@ -12,6 +12,12 @@ Maintained by fakhrullah as an independent fork of [churnast/hermes-telegram-sti
 > I am not submitting this plugin to the official Hermes plugin catalog.
 > It will be available directly from this GitHub repository.
 
+## Sticker examples
+
+| Default sticker pack | Custom sticker pack |
+| --- | --- |
+| ![Default sticker in Matrix](assets/screenshot-default-sticker.png) | ![Custom sticker in Matrix](assets/screenshot-custom-sticker.png) |
+
 ## Features
 
 - **Native Matrix stickers**: `matrix_sticker_send` uploads the image and sends an `m.sticker`
